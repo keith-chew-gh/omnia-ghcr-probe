@@ -40,7 +40,7 @@ omnia = { registry = "ghcr.io", metadata = { preferredProtocol = "oci", oci = { 
             },
         )?;
     let client = Client::new(config);
-    let known: PackageRef = "omnia:config".parse()?;
+    let known: PackageRef = "omnia:identity".parse()?;
     let nonce = SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos();
     let missing: PackageRef =
         format!("omnia:verify-probe-x{nonce:x}{:x}", std::process::id()).parse()?;
